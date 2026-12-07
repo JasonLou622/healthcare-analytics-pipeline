@@ -1,8 +1,12 @@
-git __pycache__/
+# Python environment and cache files
+.venv/
+__pycache__/
 *.pyc
-# Python artifacts
+.ipynb_checkpoints/
+.vscode/
+requirements.txt
 
-# Local data (best practice: keep raw data out of git history)
+# Local data
 data/raw/*.csv
 data/processed/*.csv
 *.db
@@ -10,6 +14,3 @@ data/processed/*.csv
 
 # OS files
 .DS_Store
-
-# Ignore Excel workbooks
-*.xlsx
