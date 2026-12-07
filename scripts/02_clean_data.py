@@ -23,9 +23,7 @@ df = df.rename(columns={
 	'Handcap': 'handicap',
 	'SMS_received': 'sms_received',
 	'No-show': 'no_show'
-})
-
-import matplotlib.pyplot as plt
+})	
 # 3. Standardize IDs
 df['patient_id'] = df['patient_id'].astype('int64')
 
@@ -35,24 +33,23 @@ df['appointment_day'] = pd.to_datetime(df['appointment_day']).dt.date
 #print(df[['scheduled_day', 'appointment_day']].head())
 
 # 5. Feature Engineering: Lead Time (Wait Days)
-df['lead_time_days'] = (pd.to_datetime(df['appointment_day']) - pd.to_datetime(df['scheduled_day'])).dt.days
+# Subtracting two datetime Series gives a timedelta Series (durations).
+df['lead_time_days'] = (pd.to_datetime(df['appointment_day']) - pd.to_datetime(df['scheduled_day'])).dt.days 
 #print(df[['scheduled_day', 'appointment_day', 'lead_time_days']].head(10))
 
 # 6. Filter Anomalies
 # Remove impossible ages (e.g., age < 0 or age > 115)
-# Remove negative lead time (appointment day occurring before scheduled day)
 df_clean = df[(df['age'] >= 0) & (df['age'] <= 115)].copy()
+# Remove negative lead time (appointment day occurring before scheduled day)
 df_clean = df_clean[df_clean['lead_time_days'] >= 0].copy()
 print("After cleaning, remaining medical appointment counts:", len(df_clean))
-print("Removed", len(df) - len(df_clean), "rows due to age or lead time anomalies.")
-print("Remaining dataset shape:", df_clean.shape)
 #print("\nFirst 10 rows of cleaned data:")
 #print(df_clean[['scheduled_day', 'appointment_day', 'age', 'lead_time_days']].head(10))
 
 # 7. Standardize binary target: 0 = Showed up, 1 = No-show
-df_clean['no_show_flag'] = (df_clean['no_show'] == 'Yes').astype(int)
+df_clean['no_show_flag'] = (df_clean['no_show'] == 'Yes').astype(int) # turns boolean True/False into 1/0
 #import matplotlib.pyplot as plt
-print("\nNo-show flag counts:")
+print("\nRemaining No-show flag counts:")
 print(df_clean['no_show_flag'].value_counts())
 print(f"Overall no-show rate: {round(len(df_clean[df_clean['no_show_flag'] == 1])/len(df_clean) * 100, 1)}%")
 print("\nFirst 10 rows of cleaned data with no-show flag:")
@@ -61,6 +58,6 @@ print(df_clean[['scheduled_day', 'appointment_day', 'age', 'lead_time_days', 'no
 # 8. Save cleaned dataset
 output_path = "data/processed/cleaned_appointments.csv"
 df_clean.to_csv(output_path, index=False)
-print(f"\nCleaning complete! Saved {len(df_clean)} rows to {output_path}")
+print(f"\nCleaning completed! Saved {len(df_clean)} rows to {output_path}")
 print("\nSummary statistics for cleaned data:")
-print(df_clean[['age', 'lead_time_days', 'no_show_flag']].describe())
+print(df_clean[['lead_time_days', 'no_show_flag']].describe())
