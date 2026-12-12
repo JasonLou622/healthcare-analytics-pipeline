@@ -1,0 +1,10 @@
+lead_time_bucket,sms_received,total_appointments,total_no_shows,no_show_rate_pct
+00. Same Day,0,38562,1792,4.6
+01. 1-3 Days,0,13769,3166,23.0
+01. 1-3 Days,1,906,193,21.3
+02. 4-7 Days,0,6868,1862,27.1
+02. 4-7 Days,1,10642,2551,24.0
+03. 8-14 Days,0,5021,1695,33.8
+03. 8-14 Days,1,7004,1969,28.1
+04. 15+ Days,0,10819,4015,37.1
+04. 15+ Days,1,16930,5071,30.0

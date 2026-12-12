@@ -1,0 +1,6 @@
+lead_time_bucket,no_sms_rate_pct,sms_received_rate_pct,rate_difference_pct
+00. Same Day,4.6,,
+01. 1-3 Days,23.0,21.3,-1.7
+02. 4-7 Days,27.1,24.0,-3.1
+03. 8-14 Days,33.8,28.1,-5.6
+04. 15+ Days,37.1,30.0,-7.2

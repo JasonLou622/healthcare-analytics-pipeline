@@ -1,0 +1,6 @@
+lead_time_bucket,total_appointments,total_no_shows,no_show_rate_pct
+00. Same Day,38562,1792,4.647
+01. 1-3 Days,14675,3359,22.889
+02. 4-7 Days,17510,4413,25.203
+03. 8-14 Days,12025,3664,30.47
+04. 15+ Days,27749,9086,32.744

@@ -4,11 +4,11 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .vscode/
-requirements.txt
+
 
 # Local data
 data/raw/*.csv
-data/processed/*.csv
+data/processed/cleaned_appointments.csv
 *.db
 *.sqlite3
 
